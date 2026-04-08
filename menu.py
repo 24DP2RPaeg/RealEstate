@@ -1,42 +1,54 @@
-# Importē izvēlnes funkcijas no citiem moduļiem
+from auth import login, logout, current_user
 from user_functions import user_menu
 from property_functions import property_menu
 from search_functions import search_menu
 from admin_functions import admin_menu
 
 
-# Galvenā sistēmas izvēlne
+# Galvenā izvēlne
 def main_menu():
-    # Bezgalīgs cikls, lai programma darbotos līdz lietotājs iziet
     while True:
-        # Izvada galvenās izvēlnes opcijas
         print("""
 ===== SISTĒMA =====
-1. Lietotāji
-2. Sludinājumi
+1. Login
+2. Lietotāji / Sludinājumi
 3. Meklēšana
-4. Administrācija
-5. Iziet
+4. Admin
+5. Logout
+6. Iziet
 """)
 
-        # Lietotājs ievada savu izvēli
         choice = input("Izvēlies: ")
 
-        # Atver lietotāju izvēlni
+        # Pieteikšanās
         if choice == '1':
-            user_menu()
-        # Atver sludinājumu (īpašumu) izvēlni
+            login()
+
+        # Lietotāju funkcijas
         elif choice == '2':
-            property_menu()
-        # Atver meklēšanas izvēlni
+            if current_user:
+                property_menu()
+            else:
+                print("Jāielogojas!")
+
+        # Meklēšana pieejama visiem
         elif choice == '3':
             search_menu()
-        # Atver administratora izvēlni
+
+        # Admin funkcijas
         elif choice == '4':
-            admin_menu()
-        # Iziet no programmas
+            if current_user and current_user["role"] == "admin":
+                admin_menu()
+            else:
+                print("Nav admin piekļuves!")
+
+        # Logout
         elif choice == '5':
+            logout()
+
+        # Iziet no programmas
+        elif choice == '6':
             break
-        # Ja ievade nav pareiza, izvada kļūdas ziņojumu
+
         else:
             print("Kļūda!")
