@@ -1,3 +1,4 @@
+from file_manager import load_users, save_user
 # Funkcija jauna lietotāja reģistrēšanai
 def register():
     # Lietotājs ievada jaunos datus
@@ -25,6 +26,6 @@ def register():
     users.append([new_id, username, password, "active"])
 
     # Saglabā atjaunotos lietotājus failā
-    save_users(users)
+    save_user(users)
 
     print("Reģistrācija veiksmīga!")
